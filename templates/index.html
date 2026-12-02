@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <meta name="description" content="Build evidence-backed company research briefs for your next sales conversation.">
+    <title>SalesIntel AI — Account research</title>
+    <link rel="stylesheet" href="/static/style.css?v=2">
+    <script src="/static/script.js?v=2" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="SalesIntel AI home">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>salesintel<span class="brand-accent">.</span></span>
+        </a>
+        <nav class="topbar-nav" aria-label="Main navigation">
+            <a href="#workflow">How it works</a>
+            <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API docs <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> ACCOUNT INTELLIGENCE, READY TO ACT</p>
+                <h1>Walk into every<br>conversation <span>prepared.</span></h1>
+                <p class="hero-description">Turn public company signals into a clear, sourced brief for your next sales conversation.</p>
+            </div>
+            <div class="hero-aside" aria-label="Research brief highlights">
+                <span class="aside-label">A better first conversation</span>
+                <span class="aside-line">Know what matters.</span>
+                <span class="aside-line">Know who to meet.</span>
+                <span class="aside-line aside-highlight">Know what to ask next.</span>
+            </div>
+        </section>
+
+        <section class="search-panel" aria-labelledby="search-title">
+            <div class="search-heading">
+                <div>
+                    <p class="eyebrow">START WITH AN ACCOUNT</p>
+                    <h2 id="search-title">Who are you meeting?</h2>
+                </div>
+                <span class="private-note"><span aria-hidden="true">◇</span> Your keys stay on the server</span>
+            </div>
+            <div id="mode" class="mode-banner" role="status" aria-live="polite">
+                <span class="mode-indicator" aria-hidden="true"></span>
+                <span id="mode-message">Checking service status…</span>
+            </div>
+            <form id="research-form">
+                <label class="sr-only" for="company">Company name</label>
+                <div class="search-row">
+                    <div class="input-wrap">
+                        <span class="input-icon" aria-hidden="true">⌕</span>
+                        <input id="company" name="company_name" required minlength="2" maxlength="100"
+                            placeholder="Enter a company name, e.g. Notion" autocomplete="organization">
+                    </div>
+                    <button id="submit" type="submit" disabled>
+                        <span>Build research brief</span><span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </form>
+            <p class="search-footnote"><span aria-hidden="true">✦</span> Public information only. Research claims include evidence citations.</p>
+            <p id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">YOUR RESEARCH WORKFLOW</p><h2 id="workflow-title">From signal to strategy</h2></div>
+                <span class="workflow-meta">4 focused steps</span>
+            </div>
+            <div class="agents">
+                <article class="agent-card" data-agent="web">
+                    <span class="agent-number">01</span><span class="agent-icon" aria-hidden="true">⌕</span>
+                    <h3>Discover</h3><p>Find the company’s public footprint.</p><span class="agent-state">Ready</span>
+                </article>
+                <article class="agent-card" data-agent="company">
+                    <span class="agent-number">02</span><span class="agent-icon" aria-hidden="true">▤</span>
+                    <h3>Understand</h3><p>Gather company and product context.</p><span class="agent-state">Ready</span>
+                </article>
+                <article class="agent-card" data-agent="people">
+                    <span class="agent-number">03</span><span class="agent-icon" aria-hidden="true">◎</span>
+                    <h3>Identify</h3><p>Surface relevant professional roles.</p><span class="agent-state">Ready</span>
+                </article>
+                <article class="agent-card" data-agent="writer">
+                    <span class="agent-number">04</span><span class="agent-icon" aria-hidden="true">✳</span>
+                    <h3>Prepare</h3><p>Build a concise, evidence-led brief.</p><span class="agent-state">Ready</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="results" class="results" hidden aria-labelledby="result-title">
+            <div class="result-header">
+                <div>
+                    <p class="eyebrow">YOUR ACCOUNT BRIEF</p>
+                    <h2 id="result-title"></h2>
+                    <p id="cost" class="result-meta"></p>
+                </div>
+                <button id="download" type="button" class="button-secondary"><span aria-hidden="true">↓</span> Download brief</button>
+            </div>
+            <div id="warnings" aria-live="polite"></div>
+            <article id="report" class="report"></article>
+            <section class="evidence-section" aria-labelledby="evidence-title">
+                <div class="section-heading">
+                    <div><p class="eyebrow">TRACEABLE SOURCES</p><h3 id="evidence-title">Evidence behind the brief</h3></div>
+                    <span id="evidence-count" class="workflow-meta"></span>
+                </div>
+                <div id="evidence" class="evidence-list"></div>
+            </section>
+            <details class="call-log">
+                <summary>View research usage details</summary>
+                <pre id="calls"></pre>
+            </details>
+        </section>
+        <footer><span>SalesIntel AI</span><span>Research responsibly. Sell thoughtfully.</span></footer>
+    </main>
+</body>
+</html>
