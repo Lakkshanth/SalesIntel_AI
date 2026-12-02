@@ -21,6 +21,8 @@ flowchart TD
     O --> UI[Display brief and sources in browser]
 ```
 
+![SalesIntel-AI architecture and multi-agent research workflow](assets/salesintel-architecture-workflow.png)
+
 In live mode, the research stages use Treg. The model helps identify an official homepage from search evidence and writes the final report. The company and people stages need a verified domain; if web research cannot resolve one, those stages are marked complete with a warning and enrichment is skipped. Each stage adds its evidence and warnings to shared state for the writer and final response.
 
 In demo mode, the same workflow runs with fictional fixtures. It makes no Treg or model API calls, and its report is explicitly labeled demo data.
@@ -178,6 +180,8 @@ Common error responses include `422` for invalid company names, `503` when live-
 ## Why Treg?
 
 The workflow needs several kinds of external research: web search, page extraction, company context, and people search. Treg provides a common API entry point for these tools, so the app can route the different research tasks through one client and one Treg credential instead of implementing a separate client for every data provider. The available tools and their request formats depend on the Treg account configuration.
+
+![Why SalesIntel-AI uses Treg for its research tools](assets/why-use-treg.png)
 
 ## Costs and data handling
 
